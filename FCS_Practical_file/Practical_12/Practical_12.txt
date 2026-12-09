@@ -1,0 +1,52 @@
+PROGRAM 12:
+Title of program: Virtualization using Oracle VirtualBox
+
+AIM
+To create a virtual machine using Oracle VirtualBox, install Ubuntu in it and perform basic Linux
+operations inside the virtual machine.
+
+REQUIREMENTS
+A laptop with at least 8 GB RAM and 30 GB free disk space, Oracle VirtualBox, Ubuntu 24.04 LTS ISO
+file and an internet connection.
+
+THEORY
+Virtualization allows one physical computer to run more than one operating system at the same time.
+Software called a hypervisor divides the CPU, memory and disk of the computer and gives them to
+virtual machines (VM). VirtualBox is a type 2 hypervisor, which means it runs as a normal program on
+top of the host operating system. Each VM works like a separate computer and the guest system does
+not affect the host. This is useful for testing software and for learning Linux safely.
+
+PROCEDURE
+Step1: Install VirtualBox
+Download and install Oracle VirtualBox for the host operating system.
+Step2: Create the virtual machine
+Click New. Name the machine Ubuntu-Lab, select the type Linux and the version Ubuntu (64-bit).
+Allocate 4096 MB of RAM and create a virtual hard disk of 20 GB (VDI, dynamically allocated).
+Step3: Attach the ISO and install Ubuntu
+Open Settings > Storage, select the empty drive and choose the Ubuntu ISO. Start the VM and follow
+the installer. The computer name was kept as ubuntu-lab and the user name as pushap.
+Step4: Restart and log in
+Remove the ISO when asked, restart the VM and log in to the Ubuntu desktop. Open the terminal for
+the next step.
+Basic Linux operations inside the VM
+The folder lab and the file test.txt were created and the file was displayed, as in the previous
+programs. After that, the system details and the memory seen by the virtual machine were checked.
+
+OBSERVATION
+Item | Observation
+Virtualization software | Oracle VirtualBox
+Virtual machine name | Ubuntu-Lab
+Guest operating system | Ubuntu 24.04 LTS
+RAM allocated | 4096 MB (free -h shows 3.9Gi total)
+Virtual disk size | 20 GB
+Current directory (pwd) | /home/pushap
+Content of test.txt | Virtualization Lab
+System name (uname -a) | Linux ubuntu-lab, x86_64
+
+RESULT
+A virtual machine was created in Oracle VirtualBox, Ubuntu was installed in it and the Linux
+commands were executed inside the virtual machine.
+
+FILES IN THIS FOLDER
+- Practical_12.sh
+- Practical_12.txt (this file)

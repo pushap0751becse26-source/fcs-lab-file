@@ -1,0 +1,71 @@
+PROGRAM 10:
+Title of program: Cloud Computing Service Models: IaaS, PaaS and SaaS
+
+AIM
+To understand the cloud service models IaaS, PaaS and SaaS and to compare them by doing a small
+practical activity on each model.
+
+REQUIREMENTS
+A Google account, access to Google Cloud Console (free trial or lab credits), a web browser and an
+internet connection.
+
+THEORY
+Cloud computing means using computing resources like servers, storage, databases and software over
+the internet, and paying only for what is used. The services are given in three main models.
+IaaS (Infrastructure as a Service) gives virtual machines, storage and networks. The user installs
+and manages the operating system and everything above it. Example: Google Compute Engine, Amazon
+EC2.
+PaaS (Platform as a Service) gives a ready platform to build and run applications. The user writes
+only the code and the provider looks after servers, operating system and scaling. Example: Google
+App Engine, Heroku.
+SaaS (Software as a Service) gives a complete application through a browser. The user just uses it.
+Example: Google Docs, Gmail.
+The table shows who manages which layer.
+Layer | IaaS | PaaS | SaaS
+Application | User | User | Provider
+Data | User | User | Provider
+Runtime / Middleware | User | Provider | Provider
+Operating system | User | Provider | Provider
+Virtualization, servers, storage, network | Provider | Provider | Provider
+
+PRACTICAL ACTIVITY
+Part A: IaaS using Google Compute Engine
+Step1: Create a virtual machine
+Open Google Cloud Console, go to Compute Engine > VM instances and click Create instance. Give the
+name cloud-lab, choose the e2-medium machine type and Ubuntu 24.04 LTS as the boot disk, and click
+Create.
+Step2: Connect and run commands
+When the VM shows a green tick, click the SSH button. A terminal opens in the browser. The commands
+below were run to create a folder and a file.
+Observation: The folder and file were created by us on our own virtual machine. With IaaS we get a
+full operating system, so installing software, updates and security settings also have to be handled
+by us. The VM was stopped after the activity so that no extra charges are made.
+Part B: PaaS using Google App Engine
+In this model only the application code is given to the platform. The steps are:
+Write a small web application (for example a Python Flask app that prints Hello) and an app.yaml
+file that names the runtime.
+Open Cloud Shell, go to the folder of the application and run gcloud app deploy.
+Open the URL given by App Engine in the browser to see the application running.
+Observation: No server or operating system had to be created or patched. App Engine handles the
+servers and increases or decreases the instances by itself when the traffic changes.
+Part C: SaaS using Google Docs
+Open docs.google.com and create a new blank document.
+Type some text, then click Share and give another account the edit access.
+Open the document from the other account and edit it at the same time.
+Observation: Nothing is installed on the computer. The document is saved automatically and both
+users see the changes in real time. The provider manages everything, from the infrastructure to the
+application.
+
+COMPARISON
+Model | Example used | Managed by us | Managed by provider
+IaaS | Compute Engine VM | OS, software, files, security settings | Hardware, network, virtualization
+PaaS | App Engine | Application code | Servers, OS, runtime, scaling
+SaaS | Google Docs | Only the use of the application and own data | Everything else
+
+RESULT
+The three cloud service models were studied and compared. A virtual machine was used as IaaS, an
+application deployment was followed as PaaS and an online document was used as SaaS.
+
+FILES IN THIS FOLDER
+- Practical_10.sh
+- Practical_10.txt (this file)

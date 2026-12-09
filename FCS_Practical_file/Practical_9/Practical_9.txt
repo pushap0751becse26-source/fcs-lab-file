@@ -1,0 +1,51 @@
+PROGRAM 9:
+Title of program: GitHub Repository Creation and Synchronization
+
+AIM
+To create a repository on GitHub, connect it with a local Git repository and synchronize changes
+between two working copies using push, clone and pull.
+
+REQUIREMENTS
+Git installed and configured, a GitHub account, an internet connection and a personal access token
+(GitHub does not accept the account password for Git over HTTPS).
+
+THEORY
+Term / Command | Meaning
+Remote | A copy of the repository hosted on a server such as GitHub
+origin | The default name given to the remote repository
+git push | Uploads local commits to the remote repository
+git clone | Downloads a full copy of a remote repository to a new folder
+git pull | Fetches new commits from the remote and merges them into the current branch
+
+PROCEDURE AND OUTPUT
+Step1: Create the repository on GitHub
+Log in to GitHub, click New repository, enter the name github-sync-demo and leave the options for
+README, .gitignore and licence unchecked so that the repository is empty. Click Create repository
+and copy the HTTPS URL.
+Step2: Create the local repository and link it with GitHub
+A local project with two files was created and committed. git branch -M main renames the branch to
+main. git remote add origin links the local repository to the GitHub URL and git remote -v lists the
+remote with its fetch and push addresses.
+Step3: Push the code
+git push -u origin main uploads the commit. When asked for the password, the personal access token
+is entered. The option -u makes origin/main the upstream branch, so later a plain git push is
+enough. The output shows the objects that were counted, compressed and written, and that a new
+branch main was created on the remote.
+Step4: Clone the repository
+To act as a second working environment, the repository was cloned into a new folder cloned_project.
+The log of the clone has the same commit as the original.
+Step5: Make a change in the clone and push it
+A line was added to README.md in cloned_project, then it was staged, committed and pushed. In the
+output the two commit IDs separated by .. show that main moved forward on the remote.
+Step6: Pull the change into the original folder
+Back in the first folder, git pull origin main fetched the new commit and updated the local files
+with a fast-forward merge. The README.md now has the extra line and the log has both commits, so the
+two copies are in sync. The same README can also be checked on the repository page of GitHub.
+
+RESULT
+A GitHub repository was linked with a local repository. The code was pushed, cloned into a second
+folder, changed and pulled back, and both working copies were synchronized.
+
+FILES IN THIS FOLDER
+- Practical_9.sh
+- Practical_9.txt (this file)

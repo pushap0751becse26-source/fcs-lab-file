@@ -1,0 +1,52 @@
+PROGRAM 7:
+Title of program: Version Control Basics using Git
+
+AIM
+To install and configure Git and to perform the basic version control operations: init, status, add,
+commit, diff and log.
+
+THEORY
+Git is a distributed version control system. It records snapshots of a project so that older
+versions can be seen or restored and many people can work on the same code. A file in a Git project
+is in one of three places: the working directory (where files are edited), the staging area (changes
+marked for the next commit) and the repository (the saved history).
+Command | Use
+git init | Creates a new empty repository in the current folder
+git status | Shows tracked, untracked and staged files
+git add | Moves changes to the staging area
+git commit -m | Saves the staged changes in the history with a message
+git diff | Shows changes which are not yet staged
+git log | Shows the commit history (--oneline for short form, --stat for changed files)
+
+Installation and configuration
+Git is installed with sudo apt update followed by sudo apt install git -y. It was already installed
+here, so only the version was checked. Then the name, e-mail and default branch name were set. Git
+writes the name and e-mail into every commit.
+Basic operations
+Step1: Initialize the repository
+A folder git_demo was created and git init turned it into a repository. It makes a hidden folder
+named .git, where Git stores all its data.
+Step2: Create files and check the status
+README.md and app.js were created. git status lists them under untracked files, because Git is not
+tracking them yet.
+Step3: Stage the files
+git add README.md stages one file and git add . stages everything in the folder. Now the status
+shows the files as new files to be committed.
+Step4: Commit the changes
+git commit -m saves the staged files with a message. The output has the branch name, a short commit
+ID and the number of files changed. After this, the status says the working tree is clean.
+Step5: Make another change and see the difference
+A new line was added to README.md. git diff shows it with a + sign before the added line. The file
+was staged and committed again as the second commit.
+Step6: View the history
+git log shows each commit with its full ID, author, date and message, the newest first. git log
+--oneline prints one line per commit and git log --stat also lists the files changed in every
+commit.
+
+RESULT
+Git was configured and a local repository was created. Files were staged and committed, the changes
+were compared with git diff and the commit history was viewed with git log.
+
+FILES IN THIS FOLDER
+- Practical_7.sh
+- Practical_7.txt (this file)

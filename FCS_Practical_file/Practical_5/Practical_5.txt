@@ -1,0 +1,57 @@
+PROGRAM 5:
+Title of program: Process Creation and Management using fork(), exec() and wait()
+
+AIM
+To create and manage processes in Linux using the system calls fork(), exec() and wait(), and to
+observe the parent-child relationship.
+
+THEORY
+A process is a program in execution. Every process has a process ID (PID) and the ID of its parent
+(PPID). New processes are created with the following system calls.
+fork() creates a new process (child) which is a copy of the calling process (parent). It returns 0
+in the child, the PID of the child in the parent, and -1 if it fails.
+exec() family (execlp, execv and others) replaces the current process image with a new program. The
+PID stays the same. The lines after exec() run only when exec() fails.
+wait() makes the parent sleep until a child ends, and collects its exit status. Without it, a
+finished child stays as a zombie.
+Term | Meaning
+PID / PPID | Process ID and the ID of its parent process
+Zombie | Child has finished but the parent has not yet called wait()
+Orphan | Parent ended first; the child is adopted by init/systemd and its PPID becomes 1
+
+fork(): creating a process
+The program calls fork() once. The child and the parent print their own PIDs.
+Output:
+The PPID printed by the child is equal to the PID printed by the parent, so the child was created by
+the parent. The order of the two lines is decided by the scheduler and can change from run to run.
+If the parent finishes first, the child prints 1 as its PPID because it has been adopted.
+exec(): replacing the process image
+Here the child calls execlp() to run the ls -l command.
+Output:
+The child printed its message and then became the ls program, so the directory listing appeared. The
+perror() line after execlp() was never reached. The parent continued on its own and did not wait.
+wait(): waiting for the child
+The child sleeps for 2 seconds and exits with the status 42. The parent waits and reads this status
+with WEXITSTATUS.
+Output:
+The parent printed its waiting message first and only after 2 seconds the child exit message and the
+parent result were shown. The exit code 42 given by the child reached the parent. The echo $? shows
+0, which is the exit status of the parent program itself.
+Observing the process tree with ps
+wait_demo was started in the background and ps was run while the child was still sleeping. The
+options -o pid,ppid,stat,comm select the columns to show.
+The shell is the parent of the first wait_demo, and that process is the parent of the second
+wait_demo (the child), which can be seen from the PPID column. Both are in state S, which means
+sleeping: the child is in sleep() and the parent is blocked in wait().
+
+RESULT
+Processes were created with fork(), a new program was loaded with exec() and the parent synchronized
+with the child using wait(). The parent-child relationship was verified with the PID and PPID
+values.
+
+FILES IN THIS FOLDER
+- Practical_5.sh
+- fork_demo.c
+- exec_demo.c
+- wait_demo.c
+- Practical_5.txt (this file)

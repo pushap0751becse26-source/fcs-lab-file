@@ -1,0 +1,63 @@
+PROGRAM 11:
+Title of program: Creating and Configuring a Cloud-based Virtual Machine
+
+AIM
+To create a virtual machine on a cloud platform (Google Compute Engine), connect to it using SSH and
+perform basic Linux operations on it.
+
+REQUIREMENTS
+A Google account with an active Google Cloud project and billing or free credits, a web browser and
+an internet connection.
+
+THEORY
+A cloud virtual machine is a computer that is created on the servers of a cloud provider and used
+remotely. It can be started in a few minutes, resized when needed and deleted when the work is
+finished. The provider charges only for the time and resources used. Linux VMs are accessed with SSH
+(Secure Shell), which gives an encrypted terminal connection.
+
+PROCEDURE
+Step1: Open Google Cloud Console
+Log in to console.cloud.google.com and select the project. Open Compute Engine > VM instances. If it
+is the first use, enable the Compute Engine API.
+Step2: Create the instance
+Click Create instance and set the values given below, then click Create.
+Setting | Value
+Name | cloud-lab-vm
+Region / Zone | asia-south1 (Mumbai)
+Machine type | e2-medium (2 vCPU, 4 GB memory)
+Boot disk | Ubuntu 24.04 LTS, 10 GB
+Firewall | Default (no HTTP/HTTPS traffic allowed)
+
+Step3: Connect using SSH
+When a green tick appears next to the instance, click the SSH button. The browser opens a terminal
+window, which is logged in as the user pushap.
+Step4: Perform Linux operations
+A folder and a text file were created and displayed with the following commands.
+pwd shows the home directory of the user and ls lists nothing, as it is a new VM. mkdir creates the
+folder cloudlab, cd enters it, echo writes a line into test.txt and cat prints it.
+Then the user, the memory, the disk and the system were checked.
+whoami prints the user, free -h the memory, df -h the disk space of the file systems and uname -a
+the kernel and system details.
+Step5: Stop or delete the instance
+After the work, select the VM and click Stop or Delete. A running VM is charged continuously, so it
+should not be left on.
+
+OBSERVATION
+S.No. | Command | Result
+1 | pwd | /home/pushap
+2 | ls | No files (new VM)
+3 | mkdir cloudlab | Directory cloudlab created
+4 | echo "Cloud Computing Lab" > test.txt | File test.txt created in cloudlab
+5 | cat test.txt | Cloud Computing Lab
+6 | whoami | pushap
+7 | free -h | Total memory 3.9Gi, used 263Mi, available 3.6Gi
+8 | df -h | Root file system (/dev/sda1) 9.6G, 24% used
+9 | uname -a | Linux cloud-lab-vm, x86_64
+
+RESULT
+A virtual machine was created on Google Compute Engine, accessed through SSH and the basic Linux
+operations were performed on it.
+
+FILES IN THIS FOLDER
+- Practical_11.sh
+- Practical_11.txt (this file)

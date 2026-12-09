@@ -1,0 +1,66 @@
+PROGRAM 6:
+Title of program: Linux Memory Management Commands and Memory Allocation System Calls
+
+AIM
+To study how Linux manages memory using the commands free and vmstat, and to observe heap growth
+with sbrk(), the use of brk and mmap by malloc(), and the difference between virtual and physical
+memory.
+
+THEORY
+Linux uses virtual memory. Each process sees its own address space which the kernel maps to physical
+RAM in pages (normally 4 KB). A page gets real RAM only when the process uses it for the first time.
+This is called demand paging.
+The heap of a process grows with the brk/sbrk system call, which moves the program break (the end of
+the heap). The C function malloc() uses brk for small requests. For big requests (128 KB or more by
+default) it uses mmap, which gives a separate memory region that is returned to the system on
+free().
+Column | Tool | Meaning
+VIRT / VSZ | top, ps | Total virtual memory of the process
+RES / RSS | top, ps | Part of the memory that is actually in RAM
+buff/cache | free | Memory used for disk buffers and cache, can be freed when needed
+available | free | Memory that can be given to new programs without swapping
+si / so | vmstat | Memory swapped in from disk / out to disk
+bi / bo | vmstat | Blocks read from / written to devices
+us sy id wa | vmstat | CPU time in user, system, idle and I/O wait
+
+Checking memory with free and vmstat
+free -h shows the memory in readable units. vmstat 1 3 prints three reports with an interval of 1
+second.
+The system has about 3.9 GiB of RAM, most of it free. Swap is 0B, so no swap space is configured,
+and the columns si and so of vmstat stay 0. The CPU is almost idle (the id column is near 100).
+Heap growth using sbrk()
+The program reads the current break, increases it by 128 KB, prints the addresses and then gives the
+memory back.
+Output:
+The new break is exactly 131072 bytes (128 KB) above the previous break. The break printed at the
+start is slightly lower than the previous break of the next line, because printf() itself allocated
+its buffer on the heap in between. After sbrk(-increment) the break comes back to its old value.
+malloc(): small and large allocations
+The threshold for mmap is set to 128 KB using mallopt(), so a 10 KB request should come from the
+heap and a 500 KB request from mmap.
+Output:
+The small block has an address near the heap of the program (0x55...), while the large block has a
+very different address (0x7f...), which is the mmap area where shared libraries are also loaded.
+This shows that the two sizes were served in different ways. The system calls can also be seen with
+strace -e trace=brk,mmap,munmap ./malloc_demo.
+Virtual memory and physical memory
+This program allocates 100 MB with malloc() and then writes into all of it with memset(). It waits
+for ENTER at each stage so that the memory use can be checked from a second terminal.
+Terminal 1 runs the program:
+Terminal 2 checks the process (ps -o pid,vsz,rss,comm -p PID) at the three stages. The last command,
+pmap -x, gives the totals of the whole address space.
+Before malloc() the process had a VSZ of 2692 KB and an RSS of 1712 KB. After malloc() the VSZ
+increased to 105096 KB, which is about 100 MB more, but the RSS stayed at 1716 KB, because no page
+had been used yet. After memset() touched every page, the RSS jumped to 104116 KB. So malloc() only
+reserves virtual address space, and physical RAM is given on first use (page faults).
+
+RESULT
+Memory usage was monitored with free and vmstat. The heap growth with sbrk(), the use of brk and
+mmap by malloc() and the difference between virtual (VSZ) and physical (RSS) memory were observed.
+
+FILES IN THIS FOLDER
+- Practical_6.sh
+- sbrk_demo.c
+- malloc_demo.c
+- mem_demo.c
+- Practical_6.txt (this file)

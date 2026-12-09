@@ -1,0 +1,130 @@
+PROGRAM 1:
+Title of program: Linux Installation, GCC Compiler and Makefile
+
+AIM
+To install and configure Linux on a virtual machine, to study the GCC compiler (compiling and
+running a C program) and to automate the build of a multi-file program using a makefile.
+
+REQUIREMENTS
+Oracle VirtualBox, Ubuntu 24.04 LTS ISO file, a laptop with 8 GB RAM and 30 GB free disk space, and
+an internet connection.
+Installation, Configuration and Customization of Linux
+Introduction to Linux
+Linux is a Unix-like operating system kernel started by Linus Torvalds in 1991. It is open source,
+so anyone can read, change and share the code under licences like the GNU GPL. Distributions such as
+Ubuntu, Fedora and Debian combine the kernel with other software to make a complete operating
+system. Linux is used on servers, desktops, embedded devices and supercomputers because it is
+stable, secure and runs on many types of hardware.
+Installing Ubuntu on Oracle VirtualBox
+Step1: Install VirtualBox
+Download the installer from the official website (virtualbox.org) for the host operating system and
+install it with the default options.
+Step2: Download the Linux ISO
+Download the ISO file of Ubuntu 24.04 LTS from ubuntu.com. Other distributions like Fedora or Debian
+can also be used.
+Step3: Create the virtual machine
+Open VirtualBox and click New. Enter the name Ubuntu-Lab, select the type Linux and the version
+Ubuntu (64-bit).
+Step4: Set the RAM and the virtual disk
+Give the VM 4096 MB of RAM so that enough memory is left for the host. Select Create a virtual hard
+disk now, choose VDI (VirtualBox Disk Image), then Dynamically allocated, and set the size to 20 GB.
+Step5: Attach the ISO file
+Select the VM and open Settings. Under Storage, click the empty optical drive and choose the
+downloaded ISO. Under System the boot order can be checked, and under Display the video memory can
+be increased.
+Step6: Install Ubuntu
+Click Start and choose Install Ubuntu. Select the language, keyboard layout and time zone, then
+Erase disk and install Ubuntu (this affects only the virtual disk). Create the user account: the
+user name is pushap and the computer name is thinkpad.
+Step7: Restart the machine
+When the installation finishes, remove the ISO from the virtual drive, restart the VM and log in.
+Step8: Install Guest Additions
+From the VM menu choose Devices > Insert Guest Additions CD image and run the installer. After a
+restart the screen resizes with the window and the clipboard can be shared with the host.
+Settings used for the virtual machine:
+Setting | Value
+Name | Ubuntu-Lab
+Type / Version | Linux / Ubuntu (64-bit)
+RAM | 4096 MB
+Virtual hard disk | 20 GB, VDI, dynamically allocated
+Optical drive | Ubuntu 24.04 LTS ISO
+
+Configuration and customization
+After the first login, the version and some basic details of the system were checked from the
+terminal. The output shows Ubuntu 24.04 LTS, the kernel release, bash as the default shell, the date
+and the memory available to the VM.
+Next, a shortcut was added to the .bashrc file so that ll gives a long listing with file type
+symbols. The alias was loaded and tested, and a folder named Projects was created in the home
+directory. Appearance, wallpaper and dock position can also be changed from Settings > Appearance.
+Introduction to GCC Compiler
+GCC (GNU Compiler Collection) is a set of compilers developed by the GNU Project. It is free
+software and supports C, C++, Fortran, Ada and some other languages. In this lab it is used to
+compile C programs.
+Installation of GCC on Linux
+GCC comes with most Linux distributions. To check, run the command gcc --version (all Linux commands
+are case-sensitive). If it is not installed, follow the steps below.
+Step1: Update the package list
+Run sudo apt update. It asks for the administrator password and then refreshes the package list.
+Step2: Install the build-essential package
+Run sudo apt install build-essential. This package contains gcc, g++ and the make utility.
+Step3: Verify the installation
+Run gcc --version. It prints the installed version. GCC was already present on this system, so only
+the version check was needed.
+Compilation of a program
+GCC changes the C source code into an executable in four stages.
+Stage | Command | Output | Work done
+Preprocessing | gcc -E hello.c -o hello.i | hello.i | Removes comments, expands #include and macros
+Compilation | gcc -S hello.c -o hello.s | hello.s | Converts C code to assembly code
+Assembly | gcc -c hello.c -o hello.o | hello.o | Converts assembly to machine code (object file)
+Linking | gcc hello.o -o hello | hello | Joins object files and libraries into an executable
+
+Execution of a program
+Create a file hello.c using nano or vi and write the following code:
+All four stages were run one by one. The preprocessed file hello.i is much longer than hello.c
+because the contents of stdio.h are copied into it.
+Then the files were listed, the program was run and its exit status was checked. The ./ is needed
+because the current directory is not in the PATH. echo $? prints 0, which means the program ended
+normally. The -Wall option switches on the common warnings; here it reports the unused variable a in
+warn.c.
+Time Stamping and Makefile
+Time stamping
+Linux keeps three timestamps for every file. The access time is the last time the file was read. The
+modify time is the last time its contents were changed. The change time is the last time its
+metadata, such as the permissions, was changed. All three can be seen together with the stat
+command.
+A file File2.txt was created and checked with stat.
+The access and modify times can be set by hand with touch. The command touch -a -t 200010192015.16
+File2.txt sets the access time (-a) to 19-10-2000 20:15:16, where -t gives the time in
+YYYYMMDDhhmm.ss format. The command touch -m -t 202210181920.10 File2.txt sets the modify time (-m)
+to 18-10-2022 19:20:10.
+In the output below, Access and Modify show the new values. Change shows the current time, because
+the touch command itself changed the file metadata, and this time cannot be set by hand.
+Automating the build using a makefile
+When a program has many source files, compiling all of them each time is slow. The make utility
+reads a file named makefile and rebuilds only the files whose source is newer than their object
+file. It finds this from the timestamps. A rule has the form target: dependencies, followed by a
+command line that begins with a tab.
+The program has five files: main.c, add.c, sub.c, mul.c and calc.h.
+The clean rule removes the object files and the executable. First, make was run, then the program
+was executed, and make was run again.
+The first make compiled the four .c files and linked them into test.exe. The second make only says
+that test.exe is up to date, since nothing had changed. After that, add.c was touched. Now make
+rebuilt only add.o and linked again, the other object files were reused. At the end, make clean
+removed the generated files.
+
+RESULT
+Ubuntu was installed on a VirtualBox virtual machine and configured. The GCC compiler was checked
+and a C program was compiled stage by stage and executed. File timestamps were viewed and changed
+with stat and touch, and a multi-file program was built using a makefile.
+
+FILES IN THIS FOLDER
+- Practical_1.sh
+- hello.c
+- warn.c
+- make_lab/main.c
+- make_lab/add.c
+- make_lab/sub.c
+- make_lab/mul.c
+- make_lab/calc.h
+- make_lab/makefile
+- Practical_1.txt (this file)

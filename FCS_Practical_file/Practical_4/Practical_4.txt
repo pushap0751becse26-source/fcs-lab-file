@@ -1,0 +1,61 @@
+PROGRAM 4:
+Title of program: Basic and User Status Commands
+
+AIM
+To execute the basic and user status commands su, sudo, man, help, history, who, whoami, id, uname,
+uptime, free, tty, cal, date, hostname, reboot and clear with their options.
+
+THEORY
+Command | Use | Options
+whoami | Shows the current user name | -
+id | Shows user ID, group ID and groups | -u UID only, -g GID only, -G all groups, -n names instead of numbers
+who | Shows who is logged in | -H header, -b last boot time, -a all details
+tty | Prints the terminal file name | -s silent, only exit status
+su | Switches to another user | - or -l login shell, -c run one command
+sudo | Runs a command as root or another user | -u user, -i root shell, -l list allowed commands, -k forget password
+uname | Prints system and kernel details | -a all, -s kernel name, -r kernel release, -m architecture
+uptime | Shows how long the system is running, users and load | -p readable form, -s running since
+free | Shows memory and swap usage | -h readable units, -m in MB, -g in GB, -s seconds repeat
+hostname | Shows or sets the computer name | -i IP address, -I all addresses, -f full domain name
+date | Shows or sets date and time | -u UTC, +FORMAT custom output, -s set time (root)
+cal | Shows a calendar | -3 three months, -y whole year, -j Julian days
+man | Opens the manual page of a command | -k keyword search, -f short description
+help | Describes bash built-in commands | -d short description, -m manual format
+history | Shows the list of earlier commands | N last N commands, -c clear list, -d delete one entry
+clear | Clears the terminal screen | -x keeps the scrollback
+reboot | Restarts the system | -f force, -p power off
+
+PROCEDURE AND OUTPUT
+Step1: User identity and session
+whoami prints the user name. id gives the user ID, group ID and all the groups of the user; the
+options -un and -u print only the name and only the number. who lists the logged-in users with the
+terminal and login time, and -H adds the heading row. tty prints the terminal in use, here
+/dev/pts/0, a pseudo terminal of the terminal window.
+Step2: Privilege commands
+sudo runs one command with root rights. The password typed after the prompt is not displayed. sudo
+whoami prints root, and sudo -k makes sudo forget the password, so it is asked again next time. su
+switches to another user, for example su - root or su -c "command" user; it needs the password of
+that user. reboot restarts the system immediately, so it was not run here.
+Step3: System information
+uname -a prints everything in one line: kernel name, host name, kernel release, architecture and so
+on. The options -s, -r and -m print these items one at a time. hostname prints the computer name and
+uptime shows the time, how long the system is up, the number of users and the load average of the
+last 1, 5 and 15 minutes. uptime -p gives the same time in words.
+date prints the system date and time, and a format string like +"%Y-%m-%d %H:%M:%S" changes how it
+is shown. free -h and free -m show the RAM and swap in readable units and in megabytes. cal displays
+the calendar of the current month with today highlighted.
+Step4: Help and history
+help -d gives a short description of bash built-in commands like pwd and cd. history lists the
+commands typed in this session with numbers. Manual pages of other commands are opened with man
+command (for example man ls), and q is pressed to leave. man -k keyword searches the manual
+descriptions.
+Step5: Clearing the screen
+clear removes the old text from the terminal screen. The shortcut Ctrl+L does the same.
+
+RESULT
+The basic and user status commands were executed. User, session, system and memory details were
+displayed and the privilege, help and terminal control commands were studied.
+
+FILES IN THIS FOLDER
+- Practical_4.sh
+- Practical_4.txt (this file)

@@ -1,0 +1,54 @@
+PROGRAM 2:
+Title of program: Basic Linux Commands: Navigation, File Manipulation and Viewing
+
+AIM
+To study and execute the basic Linux commands for navigation (ls, cd), file manipulation (cp, mv,
+rm), viewing files (cat, less) and finding commands (whereis, whatis) with their options.
+
+THEORY
+Every command is typed in the terminal and has the form command [options] [arguments]. Options
+change the way a command works and usually start with a minus sign. The commands used in this
+program are given below.
+Command | Use | Common options
+ls | Lists files and directories | -l long format, -a hidden files, -h readable sizes, -R recursive, -t sort by time
+cd | Changes the current directory | ~ home, .. parent, - previous directory, / root
+cp | Copies files and directories | -r directories, -i ask before overwrite, -v verbose, -u only newer files
+mv | Moves or renames files | -i ask before overwrite, -f force, -v verbose, -n never overwrite
+rm | Deletes files and directories | -r recursive, -f force, -i ask for each file, -d empty directories
+cat | Prints the whole file | -n number all lines, -b number non-empty lines, -E show $ at line end
+less | Shows a file page by page | -N line numbers, /text search, G end, g start, q quit
+whereis | Finds binary, source and manual of a command | -b binary only, -m manual only, -s source only
+whatis | One-line description of a command | -w wildcard, -r regular expression
+
+PROCEDURE AND OUTPUT
+Step1: Setting up a workspace
+Open the terminal, check the current directory with pwd and create a folder structure. The option -p
+of mkdir creates the parent folder too, if it is missing. Then move into the folder with cd.
+Step2: Creating, copying and renaming files
+The symbol > writes the text into a file (and replaces old content) while >> adds a line at the end.
+cp -v copies sample.txt into the docs folder, and the -v option prints what was done. mv -v is used
+here to rename sample.txt to primary.txt, because the source and destination are in the same
+directory.
+Step3: Viewing the contents of a file
+cat -n prints the file with line numbers. With -b -E only non-empty lines are numbered and a $ is
+shown at the end of every line. For long files less is better, because it opens the file page by
+page. The keys used are: space for next page, b for previous page, /text to search, and q to quit.
+The first screen of less /etc/passwd is shown below.
+Step4: Finding a command and its description
+whereis shows the location of the executable and its manual page. whatis prints a one-line
+description of a command from the manual database.
+Step5: Using some more options
+ls -a also lists the hidden entries . and .., ls -lh shows file sizes in readable form and ls -lt
+sorts the list by modification time. With cp -i the system asks before overwriting an existing file;
+here y was typed to allow it. cd /tmp moves to /tmp and cd - goes back to the previous directory.
+Step6: Removing the files
+rm -r -i deletes the folder with everything inside it, but asks for confirmation for each item. A
+file deleted with rm does not go to a recycle bin, so options like -i are useful to avoid mistakes.
+
+RESULT
+The navigation, file manipulation, file viewing and command lookup commands of Linux were executed
+with their options and the outputs were verified.
+
+FILES IN THIS FOLDER
+- Practical_2.sh
+- Practical_2.txt (this file)

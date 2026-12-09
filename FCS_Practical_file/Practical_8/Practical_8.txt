@@ -1,0 +1,49 @@
+PROGRAM 8:
+Title of program: Linux Command-Line Operations: File Management, Navigation, Viewing and Help
+
+AIM
+To perform file and directory management, navigation, file viewing and help operations from the
+Linux command line.
+
+THEORY
+Command | Purpose
+pwd, ls, cd | Show the current directory, list its contents, change directory
+mkdir, rmdir | Create and remove directories
+touch | Create an empty file or update the timestamp of a file
+cp, mv | Copy files, move or rename files
+rm | Delete files (rm -r for directories)
+cat, less | Print a file, or read it page by page
+head, tail | Show the first or the last lines of a file (-n sets the number of lines)
+whatis, man, --help | Short description, full manual and usage summary of a command
+
+PROCEDURE AND OUTPUT
+Step1: Navigation
+pwd prints the current directory, ls lists the files and ls -l shows the long format: permissions,
+links, owner, group, size, date and name.
+ls -la also shows the hidden files, whose names start with a dot, such as .bashrc and .profile. Then
+cd /tmp moves to the /tmp directory, pwd confirms it and cd ~ returns to the home directory.
+Step2: Creating directories and files
+mkdir -p created two folders, notes and data, inside cli_lab with one command. touch made three
+empty files and ls -R lists the whole tree, including the sub-folders.
+Step3: Copying, moving and renaming
+Some text was written into the two note files with echo. cp copied day1.txt to day1_backup.txt, and
+mv moved the backup into the data folder. Moving day2.txt to a new name in the same folder works as
+renaming. The listing shows the final position of the files.
+Step4: Viewing files
+cat prints a file and cat -n numbers the lines. head -n 5 and tail -n 5 show the first and the last
+five lines of /etc/passwd. For big files like /etc/services, less is used and q quits it.
+Step5: Getting help
+whatis gives a one-line description and --help prints the usage summary of a command. Here it is
+piped to head to see only the first lines. The full manual of a command opens with man mkdir and a
+keyword search is done with man -k directory.
+Step6: Deleting files and folders
+rm -i asks before deleting each file. After the data folder became empty, rmdir could remove it. At
+last rm -r -i removed cli_lab with its contents, one confirmation at a time.
+
+RESULT
+File and directory management, navigation, file viewing and help commands were executed successfully
+from the command line.
+
+FILES IN THIS FOLDER
+- Practical_8.sh
+- Practical_8.txt (this file)

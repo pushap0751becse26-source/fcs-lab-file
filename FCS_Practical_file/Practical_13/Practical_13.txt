@@ -1,0 +1,59 @@
+PROGRAM 13:
+Title of program: System Performance Monitoring using Linux Commands
+
+AIM
+To monitor the performance of a Linux system (CPU, memory, processes and disk activity) using the
+commands top, htop, vmstat, iostat and free.
+
+REQUIREMENTS
+An Ubuntu system (physical or virtual machine), terminal access and the packages htop and sysstat
+(for iostat).
+
+THEORY
+Tool | What it shows
+top | Live list of processes with CPU and memory use, load average and task counts
+htop | Coloured and interactive version of top; processes can be sorted, searched and killed with the function keys
+vmstat | Report of processes, memory, swap, I/O, system activity and CPU usage
+iostat | CPU statistics and read/write rate of every disk (package sysstat)
+free | Total, used, free and available memory and swap
+
+PROCEDURE AND OUTPUT
+Step1: top
+A command yes > /dev/null & was started in the background to put some load on the CPU. Then top was
+run in batch mode with -b -n 1 (one report, which can be printed or piped) and -u pushap to show the
+processes of one user.
+The first lines give the time, the uptime, the load average (1, 5 and 15 minutes), the number of
+tasks and the CPU and memory summary. The process table below shows PID, user, priority (PR, NI),
+memory (VIRT, RES, SHR), state (S), %CPU, %MEM and the command. The yes process is at the top with
+99.9 % CPU. The system had 62 tasks and a 1 minute load average of 0.72.
+Step2: htop
+htop is installed with sudo apt install htop and started with htop. It shows a bar for each CPU
+core, bars for memory and swap, and a process list. F6 changes the sort column, F3 searches a
+process, F9 kills a process and F10 quits.
+Step3: vmstat
+vmstat without arguments prints one summary since the system started. vmstat 2 5 prints five reports
+with an interval of 2 seconds, and the first line is again the average since boot.
+In every report, swap in and out (si, so) are 0, so the system is not swapping. The cpu idle column
+(id) is close to 100, which means the CPU is almost free, and the free memory is about 3.9 GB.
+Step4: iostat
+iostat comes with the sysstat package (sudo apt install sysstat). iostat prints the CPU averages
+with the %iowait value, and for each disk the transfers per second (tps) and the data read and
+written per second. iostat -x 2 3 gives extended details like utilization (%util) of each device.
+Step5: free
+free -h shows the memory in readable units.
+
+OBSERVATION
+Tool | Observation
+top | yes process used about 99.9 % CPU; 62 tasks; load average 0.72
+htop | Shows per-core CPU bars, memory bar and the process list in colour
+vmstat | si and so were 0; cpu idle (id) near 100 when no load was running
+iostat | Shows %iowait, tps and kB read/written per second for each disk
+free | Total 3.9Gi, used 243Mi, free 3.7Gi, available 3.7Gi
+
+RESULT
+The CPU, memory, process and disk activity of the system were monitored using top, htop, vmstat,
+iostat and free.
+
+FILES IN THIS FOLDER
+- Practical_13.sh
+- Practical_13.txt (this file)
